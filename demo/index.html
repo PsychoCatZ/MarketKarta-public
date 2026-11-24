@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демонстрация MarketKarta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f1fa;color:#221b40;font:16px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:32px 24px}header{display:flex;gap:16px;justify-content:space-between;align-items:center}header strong{font-size:22px}.badge{background:#e8e0ff;color:#4a318c;padding:5px 12px;border-radius:99px;font-size:13px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button{font:inherit;cursor:pointer;border:1px solid #d7cfee;border-radius:10px;background:white;color:#332369;padding:9px 14px}button.primary,button[aria-selected=true]{background:#5239aa;color:white;border-color:#5239aa}section{background:#fff;border:1px solid #e3dff0;border-radius:18px;padding:24px}section section{padding:16px;margin:12px 0}h1{font-size:30px;line-height:1.2;margin:0 0 12px}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:#635b77}textarea{display:block;width:100%;min-height:110px;margin:8px 0 14px;padding:10px;font:inherit;border:1px solid #cec4e7;border-radius:8px;color:inherit}ol{padding-left:22px;margin:0} [hidden]{display:none!important}@media(max-width:650px){main{padding:18px 12px}.grid{grid-template-columns:1fr}section{padding:16px}h1{font-size:24px}header{align-items:flex-start}}
+</style>
+<main>
+<header><strong>MarketKarta</strong><span class="badge">Локальная демонстрация · вымышленные данные</span></header>
+<nav aria-label="Сценарии">
+<button id="audit-tab" aria-selected="true">MK Video Audit</button>
+<button id="news-tab" aria-selected="false">MagicPost</button>
+</nav>
+<section id="audit">
+<h1>Разбор карточки «Лист»</h1>
+<p class="muted">Вымышленная складная подставка для ноутбука на Ozon</p>
+<label for="notes">Заметки специалиста</label>
+<textarea id="notes" rows="4" readonly>На фото подставка с ноутбуком. В характеристиках указаны размеры упаковки. Размеров опоры и допустимой нагрузки нет. На фото виден чехол, в комплектации указан только товар.</textarea>
+<button id="generate" class="primary">Собрать сценарий</button>
+<div id="answer" hidden>
+<section><h2>Сообщение продавцу</h2><p>Покажите размеры опоры и подпишите диагональ ноутбука на фото. Уточните, входит ли чехол, и подпишите кадр после сверки комплектации.</p></section>
+<div class="grid">
+<section><h2>План скринкаста</h2><ol><li>0:00–0:12 — показать фото с ноутбуком.</li><li>0:12–0:30 — объяснить, каких замеров не хватает.</li><li>0:30–0:45 — сопоставить кадр с чехлом и комплектацию.</li><li>0:45–0:55 — назвать приоритеты.</li></ol></section>
+<section><h2>Резюме</h2><p>Приоритеты — замеры площадки, подпись к фото и проверка комплектации. Нагрузку указывать по данным производителя.</p></section>
+</div>
+<p class="muted">Демонстрационный ответ в формате бота</p>
+<button id="edit" class="primary">Открыть пример черновика редактора</button>
+</div>
+<section id="draft" hidden><h2>Черновик для раздела «Разборы»</h2><p><strong>Складная подставка «Лист» — как проверить совместимость</strong></p><p>Размеры упаковки не помогают оценить посадку ноутбука. Добавьте замеры опоры и подпись к фото. Сверьте комплектацию и поясните, входит ли чехол.</p><p class="muted">Пример ручной адаптации материала редактором</p></section>
+</section>
+<section id="news" hidden>
+<h1>Одна новость для двух каналов</h1>
+<p class="muted">Демонстрация публикации MagicPost</p>
+<section><h2>Черновик новости</h2><p><strong>Что проверить на фото товара перед публикацией карточки</strong></p><p>Сверьте подписи к размерам, состав комплекта и детали на фото. Покупателю проще сравнить товары, когда одинаковая информация есть в галерее и характеристиках.</p></section>
+<button id="publish" class="primary">Сымитировать публикацию</button>
+<div id="channels" class="grid" hidden>
+<section><h2>Telegram · пример сообщения</h2><p><strong>Что проверить на фото товара перед публикацией карточки</strong></p><p>Сверьте размеры, комплектацию и детали на фото с характеристиками.</p></section>
+<section><h2>MarketKarta · пример новости</h2><p><strong>Что проверить на фото товара перед публикацией карточки</strong></p><p>Памятка для селлера по галерее и характеристикам.</p></section>
+</div>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+function showScenario(name) {
+  for (const scenario of ['audit', 'news']) {
+    byId(scenario).hidden = name !== scenario;
+    byId(scenario + '-tab').setAttribute('aria-selected', String(name === scenario));
+  }
+}
+byId('audit-tab').onclick = () => showScenario('audit');
+byId('news-tab').onclick = () => showScenario('news');
+byId('generate').onclick = () => { byId('answer').hidden = false; };
+byId('edit').onclick = () => { byId('draft').hidden = false; };
+byId('publish').onclick = () => { byId('channels').hidden = false; };
+</script>
+</html>

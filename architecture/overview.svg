@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="410" viewBox="0 0 840 410" role="img" aria-labelledby="title description">
+  <title id="title">Связка MarketKarta, MagicPost и MK Video Audit</title>
+  <desc id="description">MagicPost публикует в Telegram и передаёт новости на MarketKarta. MK Video Audit возвращает специалисту сценарий и тексты в Telegram. Пунктиром обозначен возможный ручной путь через редактора и админку.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5444ab"/>
+    </marker>
+  </defs>
+  <rect width="840" height="410" rx="24" fill="#f4f2ff"/>
+  <g font-family="system-ui, sans-serif" fill="#23194d">
+    <text x="32" y="43" font-size="24" font-weight="700">Как связаны компоненты</text>
+    <g fill="#fff" stroke="#bdb0ee">
+      <rect x="32" y="88" width="208" height="70" rx="12"/>
+      <rect x="364" y="88" width="204" height="70" rx="12"/>
+      <rect x="600" y="88" width="208" height="70" rx="12"/>
+      <rect x="32" y="186" width="208" height="58" rx="12"/>
+      <rect x="364" y="268" width="444" height="96" rx="12"/>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="50" y="118">MagicPost</text>
+      <text x="382" y="118">MarketKarta</text>
+      <text x="618" y="118">Редактор</text>
+      <text x="50" y="221">Telegram</text>
+      <text x="382" y="296">MK Video Audit</text>
+    </g>
+    <g font-size="14">
+      <text x="50" y="140">Публикация материалов</text>
+      <text x="382" y="140">Новости, разборы, заявки</text>
+      <text x="618" y="140">Публикация через админку</text>
+      <text x="258" y="109">Новость</text>
+      <text x="382" y="321">Заметки специалиста → обработка через DeepSeek</text>
+      <text x="382" y="344">Сообщение, план скринкаста и резюме в Telegram</text>
+      <text x="410" y="210">Возможный ручной перенос</text>
+      <text x="410" y="232">Редактор проверяет и оформляет материал</text>
+    </g>
+    <g stroke="#5444ab" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M241 123H356"/>
+      <path d="M136 159V179"/>
+      <path d="M599 123H576"/>
+      <path d="M704 264V164" stroke-dasharray="5 4"/>
+    </g>
+  </g>
+</svg>
